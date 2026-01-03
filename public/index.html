@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uber Real-Time Map</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        body { font-family: monospace; background: #111; color: #0f0; padding: 20px; }
+        #log { border: 1px solid #333; padding: 10px; height: 400px; overflow-y: scroll; }
+        .entry { margin-bottom: 5px; border-bottom: 1px solid #222; }
+        .stale { color: #555; }
+    </style>
+</head>
+<body>
+    <h2>🚀 Production Stream: Driver Updates</h2>
+    <div id="status">🔴 Disconnected</div>
+    <div id="log"></div>
+
+    <script>
+        const socket = io("http://localhost:3000");
+        const logDiv = document.getElementById("log");
+        const statusDiv = document.getElementById("status");
+
+        socket.on("connect", () => {
+            statusDiv.innerHTML = "🟢 Connected to WebSocket";
+            statusDiv.style.color = "#0f0";
+        });
+
+        socket.on("driver-moved", (data) => {
+            const el = document.createElement("div");
+            el.className = "entry";
+            el.innerHTML = `[${new Date().toLocaleTimeString()}] 🚕 <b>${data.driverId}</b> moved to [${data.lat.toFixed(4)}, ${data.long.toFixed(4)}]`;
+            
+            logDiv.prepend(el); // Add to top
+            
+            // Keep log clean
+            if (logDiv.children.length > 50) logDiv.lastChild.remove();
+        });
+
+        socket.on("disconnect", () => {
+            statusDiv.innerHTML = "🔴 Disconnected";
+            statusDiv.style.color = "red";
+        });
+    </script>
+</body>
+</html>

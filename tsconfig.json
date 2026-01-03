@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es2016",
+    "module": "commonjs",
+    "lib": ["es6", "dom"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,             // Enforces strict type checking
+    "esModuleInterop": true,
+    "emitDecoratorMetadata": true, // Required for TypeORM
+    "experimentalDecorators": true, // Required for TypeORM
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "exclude": ["node_modules"]
+}

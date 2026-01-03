@@ -1,0 +1,40 @@
+# --- Dependencies ---
+node_modules
+/frontend/node_modules
+
+# --- Build Outputs ---
+dist
+build
+/frontend/dist
+/frontend/build
+
+# --- Environment Variables (SECURITY CRITICAL) ---
+.env
+.env.local
+.env.*
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs
+*.log
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# --- OS Junk ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+# If you mapped volumes locally, ignore them
+pgdata/
+kafka_data/
+zookeeper_data/
+redis_data/
+
+# --- IDEs ---
+.vscode
+.idea
